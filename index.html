@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAI1142 Bot - AI Chat Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">SAI1142 Bot</h1>
+                    <p class="tagline">Advanced AI Chat Assistant</p>
+                </div>
+                <div class="header-actions">
+                    <div class="model-selector">
+                        <label for="modelSelect">Select Model:</label>
+                        <select id="modelSelect">
+                            <option value="kwaipilot/kat-coder-pro:free">Kat Coder Pro</option>
+                            <option value="google/gemma-3-27b-it:free">Gemma 3 27B</option>
+                        </select>
+                    </div>
+                    <button class="new-chat-btn" id="newChatBtn">New Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Memory Section (Top) -->
+        <div class="chat-memory-section">
+            <div class="memory-header">
+                <h3>Chat History</h3>
+                <span class="memory-counter" id="memoryCounter">0</span>
+            </div>
+            <div class="chat-list" id="chatList">
+                <!-- Chat sessions will be added here dynamically -->
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2 id="chatTitle">SAI1142 Bot Assistant</h2>
+                    <div class="chat-actions">
+                        <button class="download-btn" id="downloadBtn" title="Download chat as PDF">
+                            Download PDF
+                        </button>
+                        <button class="delete-chat-btn" id="deleteChatBtn" style="display: none;">
+                            Delete Chat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="welcome-content">
+                            <h2>Welcome to SAI1142 Bot</h2>
+                            <p>Your intelligent AI assistant powered by cutting-edge language models.</p>
+                            <div class="welcome-features">
+                                <div class="feature">
+                                    <span class="feature-icon">Conversation</span>
+                                    <span>Multi-turn conversations</span>
+                                </div>
+                                <div class="feature">
+                                    <span class="feature-icon">Models</span>
+                                    <span>Multiple AI models</span>
+                                </div>
+                                <div class="feature">
+                                    <span class="feature-icon">Memory</span>
+                                    <span>Persistent chat history</span>
+                                </div>
+                                <div class="feature">
+                                    <span class="feature-icon">Export</span>
+                                    <span>Download conversations</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type your message here..." 
+                            rows="1"
+                        ></textarea>
+                        <button class="send-btn" id="sendBtn" title="Send message">
+                            <span class="send-icon">SEND</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
